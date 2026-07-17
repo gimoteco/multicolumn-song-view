@@ -1,0 +1,87 @@
+{
+  "name": "multicolumn-song-view",
+  "displayName": "Multi-column Song View",
+  "description": "Read long song lyrics and chord charts from TXT files in continuous, newspaper-style columns.",
+  "version": "0.1.0",
+  "publisher": "gimoteco",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization"
+  ],
+  "keywords": [
+    "music",
+    "lyrics",
+    "chords",
+    "cifras",
+    "txt",
+    "columns"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gimoteco/multicolumn-song-view.git"
+  },
+  "homepage": "https://github.com/gimoteco/multicolumn-song-view#readme",
+  "bugs": {
+    "url": "https://github.com/gimoteco/multicolumn-song-view/issues"
+  },
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "multicolumnView.open",
+        "title": "Open in Multi-column View",
+        "category": "Multi-column View",
+        "icon": "$(layout)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "multicolumnView.open",
+          "group": "navigation@20",
+          "when": "editorTextFocus"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "multicolumnView.open",
+          "group": "navigation",
+          "when": "editorTextFocus"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Multi-column Document View",
+      "properties": {
+        "multicolumnView.columnWidth": {
+          "type": "number",
+          "default": 420,
+          "minimum": 180,
+          "maximum": 1000,
+          "description": "Column width in pixels."
+        },
+        "multicolumnView.columnGap": {
+          "type": "number",
+          "default": 32,
+          "minimum": 0,
+          "maximum": 200,
+          "description": "Space between columns in pixels."
+        },
+        "multicolumnView.fontSize": {
+          "type": "number",
+          "default": 14,
+          "minimum": 8,
+          "maximum": 40,
+          "description": "Preview font size in pixels."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "node --check extension.js"
+  }
+}
